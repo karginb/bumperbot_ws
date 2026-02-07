@@ -1,0 +1,4 @@
+# Hashes of file build rules.
+15942af952ec4193acd09b17693ef80b CMakeFiles/ament_cmake_python_build_bumperbot_localization_egg
+97280150e7d25d7006093099bcd3d2f7 CMakeFiles/ament_cmake_python_copy_bumperbot_localization
+af85be80b6ff880023fa46dace090e52 CMakeFiles/bumperbot_localization_uninstall
