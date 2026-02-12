@@ -1,0 +1,21 @@
+[0.434s] Invoking command in '/home/karginb/bumperbot_ws/src/bumperbot_utils': PYTHONPATH=/home/karginb/bumperbot_ws/build/bumperbot_utils/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/karginb/bumperbot_ws/install/bumperbot_utils/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/bumperbot_utils build --build-base /home/karginb/bumperbot_ws/build/bumperbot_utils/build install --record /home/karginb/bumperbot_ws/build/bumperbot_utils/install.log --single-version-externally-managed install_data
+[0.554s] running egg_info
+[0.554s] writing ../../build/bumperbot_utils/bumperbot_utils.egg-info/PKG-INFO
+[0.554s] writing dependency_links to ../../build/bumperbot_utils/bumperbot_utils.egg-info/dependency_links.txt
+[0.554s] writing entry points to ../../build/bumperbot_utils/bumperbot_utils.egg-info/entry_points.txt
+[0.554s] writing requirements to ../../build/bumperbot_utils/bumperbot_utils.egg-info/requires.txt
+[0.554s] writing top-level names to ../../build/bumperbot_utils/bumperbot_utils.egg-info/top_level.txt
+[0.555s] reading manifest file '../../build/bumperbot_utils/bumperbot_utils.egg-info/SOURCES.txt'
+[0.555s] writing manifest file '../../build/bumperbot_utils/bumperbot_utils.egg-info/SOURCES.txt'
+[0.555s] running build
+[0.555s] running build_py
+[0.555s] running install
+[0.556s] running install_lib
+[0.556s] running install_data
+[0.556s] running install_egg_info
+[0.557s] removing '/home/karginb/bumperbot_ws/install/bumperbot_utils/lib/python3.10/site-packages/bumperbot_utils-0.0.0-py3.10.egg-info' (and everything under it)
+[0.557s] Copying ../../build/bumperbot_utils/bumperbot_utils.egg-info to /home/karginb/bumperbot_ws/install/bumperbot_utils/lib/python3.10/site-packages/bumperbot_utils-0.0.0-py3.10.egg-info
+[0.558s] running install_scripts
+[0.568s] Installing trajectory_drawer script to /home/karginb/bumperbot_ws/install/bumperbot_utils/lib/bumperbot_utils
+[0.568s] writing list of installed files to '/home/karginb/bumperbot_ws/build/bumperbot_utils/install.log'
+[0.579s] Invoked command in '/home/karginb/bumperbot_ws/src/bumperbot_utils' returned '0': PYTHONPATH=/home/karginb/bumperbot_ws/build/bumperbot_utils/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/karginb/bumperbot_ws/install/bumperbot_utils/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/bumperbot_utils build --build-base /home/karginb/bumperbot_ws/build/bumperbot_utils/build install --record /home/karginb/bumperbot_ws/build/bumperbot_utils/install.log --single-version-externally-managed install_data

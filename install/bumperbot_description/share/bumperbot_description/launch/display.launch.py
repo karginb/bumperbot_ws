@@ -3,8 +3,9 @@ from launch.actions import IncludeLaunchDescription, AppendEnvironmentVariable
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch_ros.parameter_descriptions import ParameterValue
 from launch_ros.actions import Node
-from launch.substitutions import Command, LaunchConfiguration
-import os 
+from launch.substitutions import Command, LaunchConfiguration, PathJoinSubstitution, PythonExpression
+import os
+from os import pathsep
 from ament_index_python.packages import get_package_share_path, get_package_share_directory
 from launch.actions import DeclareLaunchArgument, SetEnvironmentVariable
 from pathlib import Path
@@ -19,8 +20,9 @@ def generate_launch_description():
     launch_path = os.path.join(get_package_share_path("ros_gz_sim"),
                                     "launch", "gz_sim.launch.py")
     
-    pkg_bumperbot_description = get_package_share_directory('bumperbot_description')
-    pkg_share_path = os.path.dirname(pkg_bumperbot_description)
+    bumperbot_description = get_package_share_directory("bumperbot_description")
+    
+    pkg_share_path = os.path.dirname(bumperbot_description)
     set_ign_resource_path = AppendEnvironmentVariable(
         name='IGN_GAZEBO_RESOURCE_PATH',
         value=pkg_share_path
@@ -33,6 +35,18 @@ def generate_launch_description():
         name="model",
         default_value=urdf_path
     )
+
+    world_name_arg = DeclareLaunchArgument(
+        name="world_name",
+        default_value="empty"
+    )
+
+    world_path = PathJoinSubstitution([
+        bumperbot_description,
+        "worlds",
+        PythonExpression(expression=["'", LaunchConfiguration("world_name"), "'", " + '.world'"])
+
+    ])
     
     robot_description = ParameterValue(Command(["xacro ", LaunchConfiguration("model"),
                                                 " is_ignition:=",
@@ -48,19 +62,19 @@ def generate_launch_description():
         package="joint_state_publisher_gui",
         executable="joint_state_publisher_gui"
     )
+    
+    model_path = str(Path(bumperbot_description).parent.resolve())
+    model_path += pathsep + os.path.join(bumperbot_description, "models")
 
     gazebo_resource_path = SetEnvironmentVariable(
-        name="GZ_SIM_RESOURCE_PATH",
-        value=[
-            str(Path(urdf_path).parent.resolve())
-        ]
+        "GZ_SIM_RESOURCE_PATH", model_path
     )
 
     gazebo = IncludeLaunchDescription(
                 PythonLaunchDescriptionSource(launch_path),
-                launch_arguments=[
-                    ("gz_args", [" -v 4", " -r", " empty.sdf"])
-                ]
+                launch_arguments={
+                    "gz_args": PythonExpression(["'", world_path, " -v 4 -r'"])
+                }.items()
     )
     
     gz_spawn_entity = Node(
@@ -81,18 +95,21 @@ def generate_launch_description():
         package="ros_gz_bridge",
         executable="parameter_bridge",
         arguments=[
-            "/imu@sensor_msgs/msg/Imu[gz.msgs.IMU"
+            "/clock@rosgraph_msgs/Clock[gz.msgs.Clock",
+            "/imu@sensor_msgs/msg/Imu[gz.msgs.IMU",
+            "/scan@sensor_msgs/msg/LaserScan[gz.msgs.LaserScan",
+            "/bumperbot_controller/cmd_vel@geometry_msgs/msg/Twist]gz.msgs.Twist"
         ],
         remappings=[
-            ("/imu", "/imu/out")
+            ("/imu", "/imu/out"),
         ]
     )
     
     return LaunchDescription([
         set_ign_resource_path,
         model_arg,
+        world_name_arg,
         robot_state_publisher,
-        #joint_state_publisher,
         gazebo_resource_path,
         gazebo,
         gz_spawn_entity,

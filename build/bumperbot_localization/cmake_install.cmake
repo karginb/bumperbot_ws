@@ -70,6 +70,7 @@ if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_
   file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/lib/bumperbot_localization" TYPE PROGRAM FILES
     "/home/karginb/bumperbot_ws/src/bumperbot_localization/bumperbot_localization/kalman_filter.py"
     "/home/karginb/bumperbot_ws/src/bumperbot_localization/bumperbot_localization/imu_republisher.py"
+    "/home/karginb/bumperbot_ws/src/bumperbot_localization/bumperbot_localization/odometry_motion_model.py"
     )
 endif()
 
